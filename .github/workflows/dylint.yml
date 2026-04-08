@@ -1,0 +1,50 @@
+name: dylint
+
+on:
+  workflow_call:
+    inputs:
+      packages:
+        description: >
+          Space-separated list of packages to check.
+          If empty, checks the entire workspace.
+        required: false
+        type: string
+        default: ""
+
+env:
+  NIGHTLY: nightly-2026-03-17
+
+jobs:
+  dylint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install nightly toolchain
+        run: rustup toolchain install ${{ env.NIGHTLY }} --component rustc-dev llvm-tools-preview
+
+      - name: Install dylint tooling
+        uses: taiki-e/cache-cargo-install-action@v2
+        with:
+          tool: cargo-dylint@5.0.0,dylint-link@5.0.0
+
+      - uses: actions/cache@v4
+        with:
+          path: target/dylint
+          key: dylint-${{ env.NIGHTLY }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: dylint-${{ env.NIGHTLY }}-
+
+      - name: Run dylint
+        env:
+          RUSTFLAGS: "-D bare_instrument_fields"
+        run: |
+          args="--all --no-deps"
+          if [ -n "${{ inputs.packages }}" ]; then
+            for pkg in ${{ inputs.packages }}; do
+              args="$args -p $pkg"
+            done
+          else
+            args="$args --workspace"
+          fi
+
+          cargo +${{ env.NIGHTLY }} dylint $args

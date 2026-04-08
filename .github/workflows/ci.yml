@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NIGHTLY: nightly-2026-03-17
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install nightly toolchain
+        run: rustup toolchain install ${{ env.NIGHTLY }} --component rustc-dev llvm-tools-preview
+
+      - name: Install dylint tooling
+        run: cargo install cargo-dylint@5.0.0 dylint-link@5.0.0
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            instrument-fields/target
+          key: lint-ci-${{ env.NIGHTLY }}-${{ hashFiles('instrument-fields/Cargo.lock') }}
+          restore-keys: lint-ci-${{ env.NIGHTLY }}-
+
+      - name: Build
+        working-directory: instrument-fields
+        run: cargo build
+
+      - name: Test
+        working-directory: instrument-fields
+        run: cargo test

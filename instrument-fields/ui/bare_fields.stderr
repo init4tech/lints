@@ -1,0 +1,184 @@
+warning: bare field `name` in `#[instrument]` creates an Empty span field instead of capturing the parameter
+  --> $DIR/bare_fields.rs:8:31
+   |
+LL | #[instrument(skip_all, fields(name))]
+   |                               ^^^^
+   |
+   = help: remove `skip_all` so `#[instrument]` captures `name` automatically, or use `name = name` to capture it explicitly
+   = note: `#[warn(bare_instrument_fields)]` on by default
+
+warning: bare field `y` in `#[instrument]` creates an Empty span field instead of capturing the parameter
+  --> $DIR/bare_fields.rs:11:38
+   |
+LL | #[instrument(skip_all, fields(x = 1, y))]
+   |                                      ^
+   |
+   = help: use `skip(x)` instead of `skip_all` so `#[instrument]` captures `y` automatically, or use `y = y` to capture it explicitly
+
+warning: bare field `from` in `#[instrument]` creates an Empty span field instead of capturing the parameter
+  --> $DIR/bare_fields.rs:14:31
+   |
+LL | #[instrument(skip_all, fields(from, to))]
+   |                               ^^^^
+   |
+   = help: remove `skip_all` so `#[instrument]` captures `from` automatically, or use `from = from` to capture it explicitly
+
+warning: bare field `to` in `#[instrument]` creates an Empty span field instead of capturing the parameter
+  --> $DIR/bare_fields.rs:14:37
+   |
+LL | #[instrument(skip_all, fields(from, to))]
+   |                                     ^^
+   |
+   = help: remove `skip_all` so `#[instrument]` captures `to` automatically, or use `to = to` to capture it explicitly
+
+warning: bare field `name` in `#[instrument]` shadows the auto-captured parameter with an Empty value
+  --> $DIR/bare_fields.rs:19:21
+   |
+LL | #[instrument(fields(name))]
+   |                     ^^^^
+   |
+   = help: remove `name` from `fields()` to use the auto-captured value, or rename the field to avoid shadowing
+
+warning: bare field `payload` in `#[instrument]` is permanently Empty
+  --> $DIR/bare_fields.rs:24:31
+   |
+LL | #[instrument(skip_all, fields(payload))]
+   |                               ^^^^^^^
+   |
+   = help: `payload` is not a parameter and is never recorded via `Span::current().record()` in the function body. Either remove it, assign a value with `payload = <expr>`, or record it inside the function
+
+warning: bare field `phantom` in `#[instrument]` is permanently Empty
+  --> $DIR/bare_fields.rs:27:21
+   |
+LL | #[instrument(fields(phantom))]
+   |                     ^^^^^^^
+   |
+   = help: `phantom` is not a parameter and is never recorded via `Span::current().record()` in the function body. Either remove it, assign a value with `phantom = <expr>`, or record it inside the function
+
+warning: bare field `misleading` in `#[instrument]` is permanently Empty
+  --> $DIR/bare_fields.rs:46:31
+   |
+LL | #[instrument(skip_all, fields(misleading))]
+   |                               ^^^^^^^^^^
+   |
+   = help: `misleading` is not a parameter and is never recorded via `Span::current().record()` in the function body. Either remove it, assign a value with `misleading = <expr>`, or record it inside the function
+
+warning: bare field `bundle_id` in `#[instrument]` creates an Empty span field instead of capturing the parameter
+  --> $DIR/bare_fields.rs:53:31
+   |
+LL | #[instrument(skip_all, fields(bundle_id))]
+   |                               ^^^^^^^^^
+   |
+   = help: use `skip(other)` instead of `skip_all` so `#[instrument]` captures `bundle_id` automatically, or use `bundle_id = bundle_id` to capture it explicitly
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:76:3
+   |
+LL | #[instrument(skip_all, fields(custom_counter))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:71:3
+   |
+LL | #[instrument(skip_all)]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:66:3
+   |
+LL | #[instrument(skip_all, fields(?debug_val))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:63:3
+   |
+LL | #[instrument(skip_all, fields(%hash))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:58:3
+   |
+LL | #[instrument(skip_all, fields(epoch = 42))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:53:3
+   |
+LL | #[instrument(skip_all, fields(bundle_id))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:46:3
+   |
+LL | #[instrument(skip_all, fields(misleading))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:39:3
+   |
+LL | #[instrument(skip_all, fields(wibble))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:32:3
+   |
+LL | #[instrument(skip_all, fields(evicted_count))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:27:3
+   |
+LL | #[instrument(fields(phantom))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:24:3
+   |
+LL | #[instrument(skip_all, fields(payload))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:19:3
+   |
+LL | #[instrument(fields(name))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:14:3
+   |
+LL | #[instrument(skip_all, fields(from, to))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:11:3
+   |
+LL | #[instrument(skip_all, fields(x = 1, y))]
+   |   ^^^^^^^^^^
+
+error: cannot find attribute `instrument` in this scope
+  --> $DIR/bare_fields.rs:8:3
+   |
+LL | #[instrument(skip_all, fields(name))]
+   |   ^^^^^^^^^^
+
+error[E0425]: cannot find value `span` in this scope
+  --> $DIR/bare_fields.rs:34:5
+   |
+LL |     span.record("evicted_count", 42);
+   |     ^^^^ not found in this scope
+
+error[E0425]: cannot find value `span` in this scope
+  --> $DIR/bare_fields.rs:41:5
+   |
+LL |     span.record("wibble", 9);
+   |     ^^^^ not found in this scope
+
+error[E0425]: cannot find value `span` in this scope
+  --> $DIR/bare_fields.rs:78:5
+   |
+LL |     span.record("custom_counter", 1);
+   |     ^^^^ not found in this scope
+
+error: aborting due to 18 previous errors; 9 warnings emitted
+
+For more information about this error, try `rustc --explain E0425`.
