@@ -64,7 +64,7 @@ jobs:
 ### Running locally
 
 ```sh
-rustup toolchain install nightly-2026-03-17 --component rustc-dev llvm-tools-preview
+rustup toolchain install nightly-2026-03-17 --component rustc-dev --component llvm-tools-preview
 cargo install cargo-dylint@5.0.0 dylint-link@5.0.0
 
 # If using workspace metadata:
