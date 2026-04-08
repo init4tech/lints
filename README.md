@@ -21,57 +21,31 @@ Three cases are flagged:
 Fields that are assigned (`x = expr`), format-hinted (`%x`, `?x`), or recorded
 via `.record("x", ...)` in the function body are not flagged.
 
-## Integrating into a repo
+## CI integration
 
-### 1. Add workspace metadata
+All repos using
+[`init4tech/actions`](https://github.com/init4tech/actions) `rust-base.yml`
+(or its `rust-library-base` / `rust-bin-base` wrappers) get these lints
+automatically. The `dylint` job checks out this repo, builds the lint
+libraries, and runs them via `DYLINT_LIBRARY_PATH`.
 
-In the consumer repo's `Cargo.toml`:
+### Opting out
+
+Add the following to the repo's `Cargo.toml`:
 
 ```toml
 [workspace.metadata.dylint]
-libraries = [
-    { git = "https://github.com/init4tech/lints", pattern = "instrument-fields" }
-]
+skip = true
 ```
 
-### 2. Add the CI workflow
-
-In `.github/workflows/dylint.yml`:
-
-```yaml
-name: dylint
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  dylint:
-    uses: init4tech/lints/.github/workflows/dylint.yml@main
-```
-
-To check specific packages only:
-
-```yaml
-jobs:
-  dylint:
-    uses: init4tech/lints/.github/workflows/dylint.yml@main
-    with:
-      packages: "my-crate other-crate"
-```
-
-### Running locally
+## Running locally
 
 ```sh
 rustup toolchain install nightly-2026-03-17 --component rustc-dev --component llvm-tools-preview
 cargo install cargo-dylint@5.0.0 dylint-link@5.0.0
 
-# If using workspace metadata:
-cargo +nightly-2026-03-17 dylint --all --workspace
-
-# Or with a local checkout of the lints repo:
-DYLINT_LIBRARY_PATH=<PATH TO REPO>/instrument-fields/target/debug \
+# Run in the repo to test:
+DYLINT_LIBRARY_PATH=<PATH TO LINTS REPO>/instrument-fields/target/debug \
   cargo +nightly-2026-03-17 dylint --all --no-deps --workspace
 ```
 

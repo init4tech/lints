@@ -18,9 +18,11 @@ must be installed to build.
 ## CI
 
 - `.github/workflows/ci.yml` - builds and tests the lint crates themselves.
-- `.github/workflows/dylint.yml` - reusable workflow that consumer repos call.
-  It installs the toolchain, builds the lints, and runs them against the caller's
-  workspace. Lint warnings are denied (fail the build).
+- Consumer repos get linting automatically via the `dylint` job in
+  `init4tech/actions` `rust-base.yml`. That workflow checks out this repo,
+  builds the lint libraries, and runs them via `DYLINT_LIBRARY_PATH`.
+- Repos opt out by adding `[workspace.metadata.dylint] skip = true` to their
+  `Cargo.toml`.
 
 ## Adding a new lint
 
@@ -32,7 +34,8 @@ must be installed to build.
 4. Add a UI test under `ui/` and run `cargo test` to generate the `.stderr` file
    (copy it from the path shown in the test failure output).
 5. Add the new crate to `.github/workflows/ci.yml`.
-6. Add the new lint name to the `RUSTFLAGS` deny list in `.github/workflows/dylint.yml`.
+6. Add the new lint name to the `RUSTFLAGS` deny list and a `DYLINT_LIBRARY_PATH`
+   entry in the `dylint` job in `init4tech/actions` `rust-base.yml`.
 7. Update `CLAUDE.md` and `README.md` to document the new lint.
 
 ## Modifying a lint
